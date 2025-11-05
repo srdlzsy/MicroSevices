@@ -1,0 +1,19 @@
+// prisma/schema.prisma
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = "file:./dev.db"
+
+}
+
+model Order {
+  id        String   @id @default(uuid())
+  productId String
+  userId    String
+  quantity  Int
+  createdAt DateTime @default(now())
+}
